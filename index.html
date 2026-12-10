@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Number Guessing Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <main class="card">
+    <h1 class="title">Guess the Number</h1>
+    <p class="subtitle">I'm thinking of a number between <b>1</b> and <b id="maxLabel">100</b>.</p>
+
+    <div class="levels" role="radiogroup" aria-label="Difficulty">
+      <button type="button" class="level" data-level="easy" role="radio">Easy</button>
+      <button type="button" class="level" data-level="medium" role="radio">Medium</button>
+      <button type="button" class="level" data-level="hard" role="radio">Hard</button>
+    </div>
+
+    <div class="timer-ring" id="timerRing">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="ring-bg" cx="50" cy="50" r="44" />
+        <circle class="ring-fg" id="ringFg" cx="50" cy="50" r="44" pathLength="100" />
+      </svg>
+      <span id="timer">60</span>
+      <small>seconds</small>
+    </div>
+
+    <form id="guessForm" class="guess-row">
+      <input id="guessInput" type="number" placeholder="Your guess" autocomplete="off" />
+      <button id="guessBtn" type="submit">Guess</button>
+    </form>
+
+    <p id="message" class="message">Pick a level and start guessing!</p>
+
+    <div class="stats">
+      <div class="stat"><span>Attempts left</span><strong id="attempts">10</strong></div>
+      <div class="stat"><span>Best score</span><strong id="best">—</strong></div>
+      <div class="stat wide"><span>Previous guesses</span><strong id="history">—</strong></div>
+    </div>
+
+    <div class="progress"><div id="bar" class="bar"></div></div>
+
+    <button id="restartBtn" class="restart hidden" type="button">Play again</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+/* ===== Design tokens (CSS custom properties) ===== */
+:root {
+  --bg-1: #0f0c29;
+  --bg-2: #302b63;
+  --bg-3: #24243e;
+  --accent: #ff4fa3;
+  --accent-2: #7b5cff;
+  --success: #2ee59d;
+  --danger: #ff5c7a;
+  --warn: #ffc857;
+  --text: #f5f3ff;
+  --muted: #b9b4d9;
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --radius: 22px;
+  --gradient: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--text);
+  background: linear-gradient(-45deg, var(--bg-1), var(--bg-2), var(--bg-3), #1b1464);
+  background-size: 400% 400%;
+  animation: bgShift 15s ease infinite;
+  overflow: hidden;
+  padding: 1rem;
+}
+
+/* Floating blurred orbs */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  animation: float 12s ease-in-out infinite alternate;
+  z-index: 0;
+}
+.orb-1 { width: 380px; height: 380px; background: var(--accent); top: -100px; left: -80px; }
+.orb-2 { width: 420px; height: 420px; background: var(--accent-2); bottom: -120px; right: -100px; animation-delay: -6s; }
+
+/* Glassmorphism card */
+.card {
+  position: relative;
+  z-index: 1;
+  width: min(460px, 100%);
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  border-radius: var(--radius);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  animation: popIn 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+}
+
+.title {
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  font-weight: 800;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.subtitle { color: var(--muted); margin: 0.5rem 0 1.75rem; }
+
+.guess-row { display: flex; gap: 0.75rem; }
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.9rem 1.1rem;
+  font-size: 1.1rem;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid var(--glass-border);
+  border-radius: 14px;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+input::placeholder { color: var(--muted); }
+input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255, 79, 163, 0.25); }
+input::-webkit-inner-spin-button { appearance: none; }
+
+button {
+  cursor: pointer;
+  border: none;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+  padding: 0.9rem 1.5rem;
+  border-radius: 14px;
+  background: var(--gradient);
+  background-size: 200% 200%;
+  box-shadow: 0 10px 25px -8px var(--accent);
+  transition: transform 0.2s, box-shadow 0.2s, background-position 0.4s;
+}
+button:hover { transform: translateY(-2px); background-position: 100% 0; box-shadow: 0 14px 30px -8px var(--accent-2); }
+button:active { transform: translateY(1px) scale(0.98); }
+button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+.message {
+  min-height: 1.6em;
+  margin: 1.5rem 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.message.high { color: var(--warn); }
+.message.low { color: #6fd3ff; }
+.message.win { color: var(--success); animation: pulse 1s ease infinite; }
+.message.lose, .message.error { color: var(--danger); }
+
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.stat {
+  padding: 0.9rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  display: flex; flex-direction: column; gap: 0.3rem;
+}
+.stat span { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.stat strong { font-size: 1.1rem; word-break: break-word; }
+
+.progress { margin-top: 1.25rem; height: 8px; border-radius: 99px; background: rgba(255,255,255,0.1); overflow: hidden; }
+.bar { height: 100%; width: 100%; background: var(--gradient); transition: width 0.5s ease; }
+
+.restart { margin-top: 1.5rem; width: 100%; }
+.hidden { display: none; }
+
+.stat.wide { grid-column: 1 / -1; }
+
+/* Difficulty selector: segmented control */
+.levels {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem;
+  padding: 0.35rem; margin-bottom: 1.25rem;
+  border-radius: 16px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border);
+}
+.level {
+  padding: 0.6rem 0; font-size: 0.9rem; background: transparent; box-shadow: none; color: var(--muted);
+}
+.level:hover { color: var(--text); box-shadow: none; }
+.level[aria-checked="true"] { background: var(--gradient); color: #fff; box-shadow: 0 8px 20px -8px var(--accent); }
+
+/* Countdown ring: SVG stroke driven by a CSS variable */
+.timer-ring {
+  --p: 100;
+  --ring: var(--success);
+  position: relative; width: 120px; aspect-ratio: 1; margin: 0 auto 1.25rem;
+  display: grid; place-content: center; text-align: center;
+}
+.timer-ring svg { position: absolute; inset: 0; rotate: -90deg; }
+.ring-bg, .ring-fg { fill: none; stroke-width: 8; }
+.ring-bg { stroke: rgba(255,255,255,0.1); }
+.ring-fg {
+  stroke: var(--ring); stroke-linecap: round;
+  stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p));
+  filter: drop-shadow(0 0 6px var(--ring));
+  transition: stroke-dashoffset 1s linear, stroke 0.4s;
+}
+.timer-ring span { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.timer-ring small { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.timer-ring.warn { --ring: var(--warn); }
+.timer-ring.danger { --ring: var(--danger); }
+.timer-ring.danger span { animation: pulse 0.6s ease infinite; color: var(--danger); }
+
+/* New best score badge */
+.stat.new-best { border-color: var(--success); box-shadow: 0 0 25px -5px var(--success); }
+
+/* Shake on wrong guess, glow on win */
+.card.shake { animation: shake 0.45s; }
+.card.won { box-shadow: 0 0 60px -5px var(--success); }
+
+/* ===== Animations ===== */
+@keyframes bgShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes float { to { transform: translate(60px, 40px) scale(1.15); } }
+@keyframes popIn { from { opacity: 0; transform: translateY(30px) scale(0.92); } }
+@keyframes pulse { 50% { transform: scale(1.06); } }
+@keyframes shake {
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
